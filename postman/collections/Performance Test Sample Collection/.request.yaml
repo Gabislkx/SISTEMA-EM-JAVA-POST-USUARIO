@@ -1,0 +1,16 @@
+$kind: http-request
+name: New Request
+url: http://localhost:8080/Usuario
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \"nome\": \"primeiro Teste\",\r
+
+    \"email\": \"testesenha@example.test\",\r
+
+    \"senha\": \"testesenha\"\r
+
+    }"
+order: 1000
