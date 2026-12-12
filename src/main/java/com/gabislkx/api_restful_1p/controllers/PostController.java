@@ -23,7 +23,7 @@ public class PostController {
     }
 
     @GetMapping
-    @Operation(summary = "Listar todos os posts", description = "Retorna todos os posts cadastrados com seus respectivos autores.")
+    @Operation(summary = "Listar todos os posts", description = "Retorna todos os posts cadastrados nosperfil solicitantes.")
     public ResponseEntity<List<Post>> procuraTodos() {
         return ResponseEntity.ok(services.procurarTodos());
     }
@@ -47,7 +47,7 @@ public class PostController {
     }
 
     @PostMapping
-    @Operation(summary = "Criar novo post", description = "Publica um novo post vinculado a um usuário existente (máximo de 5 posts por usuário).")
+    @Operation(summary = "Criar novo post", description = "Publica um novo post vinculado a um usuário.")
     public ResponseEntity<Post> adicionaPost(@Valid @RequestBody Post post) {
         Post salvo = services.adicionarPost(post);
         return ResponseEntity.status(HttpStatus.CREATED).body(salvo);
@@ -60,13 +60,13 @@ public class PostController {
     }
 
     @PatchMapping("/{id}")
-    @Operation(summary = "Atualizar post parcialmente", description = "Atualiza apenas legenda ou foto, mantendo os campos não enviados intactos.")
+    @Operation(summary = "Atualizar post parcialmente", description = "Atualiza apenas legenda ou foto, mantendo os campos não enviados do mesmo jeito.")
     public ResponseEntity<Post> atualizaParcialPost(@PathVariable("id") Integer id, @RequestBody Post post) {
         return ResponseEntity.ok(services.atualizarParcialPost(id, post));
     }
 
     @DeleteMapping("/{id}")
-    @Operation(summary = "Excluir post", description = "Remove uma publicação pelo seu ID.")
+    @Operation(summary = "Excluir post", description = "Remove uma publicação pelo ID.")
     public ResponseEntity<Void> excluiPost(@PathVariable("id") Integer id) {
         services.excluirPost(id);
         return ResponseEntity.noContent().build();
