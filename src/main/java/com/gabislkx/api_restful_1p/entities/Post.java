@@ -13,15 +13,15 @@ public class Post {
     private Integer id;
 
     @NotBlank(message = "A legenda é obrigatória")
-    @Size(max = 280, message = "A legenda deve ter no máximo 280 caracteres")
-    @Column(nullable = false, length = 280)
+    @Size(max = 300, message = "A legenda deve ter no máximo 300 caracteres")
+    @Column(nullable = false, length = 300)
     private String legenda;
 
     @NotBlank(message = "A URL da foto é obrigatória")
     @Column(nullable = false, columnDefinition = "TEXT")
     private String foto;
 
-    @NotNull(message = "O usuário autor do post é obrigatório")
+    @NotNull(message = "O usuário do post é obrigatório")
     @ManyToOne
     @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;

@@ -121,7 +121,7 @@ public class UsuarioServices {
 
     private void validarUsuario(Usuario usuario) {
         if (usuario.getNome() == null || usuario.getNome().isBlank()) {
-            throw new RegraNegocioException("O nome é obrigatório.");
+            throw new RegraNegocioException("O nome do usuario é obrigatório.");
         }
         if (usuario.getNome().length() > 100) {
             throw new RegraNegocioException("O nome deve possuir no máximo 100 caracteres.");
